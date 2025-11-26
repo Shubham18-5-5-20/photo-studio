@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-cormorant);
+
+  --color-background: #050505;
+  --color-foreground: #FAFAFA;
+  --color-primary: #D4AF37;
+  --color-secondary: #050505;
+  --color-surface: #121212;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-medium tracking-wide transition-all duration-500 relative overflow-hidden;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-secondary hover:bg-[#E5C158] hover:-translate-y-1;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+
+  .btn-outline {
+    @apply border border-primary/30 text-primary hover:bg-primary hover:text-secondary hover:border-primary backdrop-blur-sm;
+  }
+
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32 px-6 md:px-12 max-w-[1600px] mx-auto;
+  }
+}
+
+/* Custom Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
